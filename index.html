@@ -632,7 +632,23 @@
 #pay-link {
     display: none !important;
 }
-		
+
+/* NOVO ESTILO PARA ENDEREÇO CONFIRMADO */
+.address-confirmed-badge {
+    background: var(--success);
+    color: white;
+    padding: 10px;
+    border-radius: 8px;
+    margin-top: 10px;
+    display: none;
+    font-weight: bold;
+    animation: fadeIn 0.5s ease;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
 
 		
    </style>
@@ -844,16 +860,21 @@
             </div>
         </div>
         <div id="fields-delivery" style="display:block">
+            <div class="form-group"><label>Nome*</label><input type="text" id="dev-nome"></div>
             <button class="btn-main" onclick="obterLocalizacao()" style="background: #007bff; margin-bottom: 15px; color: white;">
                 📍 Enviar Minha Localização Atual
             </button>
-            <div class="form-group"><label>Nome*</label><input type="text" id="dev-nome"></div>
-            <div class="form-group"><label>WhatsApp*</label><input type="text" id="dev-contato"></div>
-            <div class="form-group"><label>CEP*</label><input type="text" id="dev-CEP" oninput="mascaraCEP(this)" maxlength="9" placeholder="00000-000"></div>
-            <div class="form-group"><label>Bairro*</label><input type="text" id="dev-bairro"></div>
-            <div class="form-group"><label>Rua*</label><input type="text" id="dev-rua"></div>
-            <div class="form-group"><label>Nº/Lote*</label><input type="text" id="dev-num"></div>
-            <div class="form-group"><label>Complemento</label><input type="text" id="dev-comp" placeholder="Apt, bloco, ponto de ref..."></div>
+            <div id="address-confirmed" class="address-confirmed-badge">
+                <i class="fas fa-check-circle"></i> Endereço Exato Confirmado
+            </div>
+            <div id="inputs-container-delivery">
+                <div class="form-group"><label>WhatsApp*</label><input type="text" id="dev-contato"></div>
+                <div class="form-group"><label>CEP*</label><input type="text" id="dev-CEP" oninput="mascaraCEP(this)" maxlength="9" placeholder="00000-000"></div>
+                <div class="form-group"><label>Bairro*</label><input type="text" id="dev-bairro"></div>
+                <div class="form-group"><label>Rua*</label><input type="text" id="dev-rua"></div>
+                <div class="form-group"><label>Nº/Lote*</label><input type="text" id="dev-num"></div>
+                <div class="form-group"><label>Complemento</label><input type="text" id="dev-comp" placeholder="Apt, bloco, ponto de ref..."></div>
+            </div>
         </div>
         <button class="btn-main" onclick="sendWhatsApp()">Confirmar e Pagar</button>
    <br><br><br><br><br>
@@ -1317,6 +1338,10 @@ function revealText(str) {
                 document.getElementById('dev-num').value = "S/N";
                 document.getElementById('dev-CEP').value = "00000-000";
                 
+                // MODIFICAÇÃO SOLICITADA: Oculta campos e mostra o alerta verde
+                document.getElementById('inputs-container-delivery').style.display = 'none';
+                document.getElementById('address-confirmed').style.display = 'block';
+                
                 showToast("Localização obtida com sucesso! 📍");
             }, function(error) {
                 alert("Erro ao obter localização. Certifique-se de que o GPS está ligado e você deu permissão.");
@@ -1462,6 +1487,14 @@ function revealText(str) {
         // Removido mesa e retirada, mantendo apenas delivery
         document.getElementById('fields-delivery').style.display = type === 'delivery' ? 'block' : 'none';
         document.getElementById('delivery-warning').style.display = type === 'delivery' ? 'block' : 'none';
+        
+        // Reset dos campos caso o usuário mude de opção
+        if(type === 'delivery') {
+            document.getElementById('inputs-container-delivery').style.display = 'block';
+            document.getElementById('address-confirmed').style.display = 'none';
+            googleMapsLink = "";
+        }
+        
         updateUI();
     }
 
@@ -1492,6 +1525,15 @@ function revealText(str) {
         const type = document.getElementById('delivery-type').value;
         const totalStr = document.getElementById('modal-total').innerText;
         
+        // VALIDAÇÃO DO NOME OBRIGATÓRIO
+        const nomeInput = document.getElementById('dev-nome');
+        if (nomeInput.value.trim() === "") {
+            nomeInput.classList.add('input-error');
+            alert("Por favor, informe o seu nome.");
+            return;
+        }
+        nomeInput.classList.remove('input-error');
+
         if (type === 'delivery' && !googleMapsLink) {
             const cepInput = document.getElementById('dev-CEP');
             if (!validarCEP(cepInput.value)) {
