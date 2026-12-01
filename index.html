@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -189,12 +190,54 @@
       padding: 24px 16px;
       border-top: 1px solid var(--border);
     }
+      /* Adicione dentro da tag <style> existente */
+    .brand-logo {
+      width: 65px;
+      height: 65px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 1px solid rgba(16, 185, 129, 0.45);
+    }
+
+    .hero-preview {
+      margin: 24px auto 0;
+      max-width: 340px;
+    }
+
+    .hero-preview img {
+      width: 100%;
+      height: auto;
+      border-radius: 16px;
+      border: 1px solid var(--border);
+      display: block;
+    }
+
+        /* Adicione ou ajuste dentro da tag <style> existente */
+    section#suporte {
+      text-align: center;
+    }
+
+    .btn-whatsapp {
+      display: inline-block;
+      margin-top: 14px;
+      background: var(--green);
+      color: #052e16;
+      font-weight: 700;
+      padding: 10px 18px;
+      border-radius: 10px;
+      text-decoration: none;
+    }
+
+
   </style>
 </head>
 <body>
   <header>
     <div class="nav">
-      <div class="brand">Zupi <span class="badge">Android</span></div>
+       <div class="brand">
+      <img class="brand-logo" src="Perfil_Oficial.jpg" alt="Logo do aplicativo Zupi" />
+      Zupi <span class="badge">Android</span>
+    </div>
       <nav>
         <a href="#recursos">Recursos</a>
         <a href="#privacidade">Política de Privacidade</a>
@@ -286,7 +329,31 @@
         Solicitar Exclusão por E-mail
       </a>
     </section>
+    
+        <!-- No final de .hero no <main> -->
+    <div class="hero-preview">
+      <img src="IMG_Zupi.png" alt="Tela do aplicativo Zupi mostrando cálculo de corrida e resumo" />
+    </div>
+
   </main>
+  
+      <!-- Exemplo de bloco de suporte no final, antes do <footer> -->
+    <section id="suporte" class="doc">
+      <h2 style="text-align: center;">Suporte e Dúvidas</h2>
+      <p>
+        Para mais dúvidas, entre em contato com o suporte sobre o aplicativo Zupi, entre em contato pelo WhatsApp:
+        <strong>(62) 99567-9219</strong>.
+      </p>
+      <a
+        class="btn-whatsapp"
+        href="https://wa.me/5562995679219?text=Ol%C3%A1%21%20Preciso%20de%20suporte%20com%20o%20aplicativo%20Zupi."
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        Enviar mensagem no WhatsApp
+      </a>
+    </section>
+
 
   <footer>
     © 2026 Zupi • Todos os direitos reservados • Página Oficial e Política de Privacidade
