@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -56,6 +55,15 @@
       color: var(--green);
     }
 
+    .brand-logo {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 1px solid rgba(16, 185, 129, 0.45);
+      flex-shrink: 0;
+    }
+
     .badge {
       background: rgba(16, 185, 129, 0.15);
       border: 1px solid rgba(16, 185, 129, 0.4);
@@ -81,8 +89,211 @@
     }
 
     .hero {
+      padding: 16px 0 36px;
+    }
+
+    .app-summary-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+      margin-bottom: 28px;
+    }
+
+    .store-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .store-main {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      min-width: 0;
+      flex: 1 1 280px;
+    }
+
+    .store-icon {
+      width: 66px;
+      height: 66px;
+      border-radius: 14px;
+      object-fit: cover;
+      border: 1px solid var(--border);
+      flex-shrink: 0;
+    }
+
+    .store-info {
+      min-width: 0;
+    }
+
+    .store-title-row {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .store-name {
+      font-size: 1.55rem;
+      font-weight: 800;
+      color: #fff;
+      line-height: 1.2;
+    }
+
+    .store-version {
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .store-tags {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-top: 6px;
+    }
+
+    .store-tag {
+      font-size: 0.7rem;
+      font-weight: 600;
+      padding: 2px 7px;
+      border-radius: 6px;
+      background: rgba(16, 185, 129, 0.12);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      color: var(--green);
+    }
+
+    .store-tag.neutral {
+      background: rgba(148, 163, 184, 0.1);
+      border-color: var(--border);
+      color: var(--muted);
+    }
+
+    .download-actions {
+      display: flex;
+      align-items: stretch;
+      justify-content: flex-end;
+      gap: 10px;
+      flex-wrap: wrap;
+      flex-shrink: 0;
+    }
+
+    .store-download-item {
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      justify-content: space-between;
+      gap: 6px;
+      width: 136px;
+      flex-shrink: 0;
+    }
+
+    .store-logo-frame {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      height: 46px;
+      padding: 6px 8px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border);
+    }
+
+    .store-logo-frame img {
+      max-width: 100%;
+      max-height: 100%;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      display: block;
+    }
+
+    .play-store-img {
+      transform: scale(1.25);
+    }
+
+    .btn-download {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      min-height: 42px;
+      background: var(--green);
+      color: #052e16;
+      font-weight: 700;
+      padding: 7px 12px;
+      border-radius: 10px;
+      text-decoration: none;
+      font-size: 1.02rem;
+      line-height: 1.15;
       text-align: center;
-      padding: 28px 16px 40px;
+      flex-shrink: 0;
+    }
+
+    .btn-download.app-store-disabled {
+      background: #334155;
+      color: #cbd5e1;
+      border: 1px solid #475569;
+      cursor: not-allowed;
+      pointer-events: none;
+      opacity: 0.85;
+    }
+
+    .btn-substatus {
+      display: block;
+      font-size: 0.65rem;
+      font-weight: 600;
+      color: #fca5a5;
+      margin-top: 2px;
+      line-height: 1.1;
+    }
+
+    .ios-status-red {
+      margin-top: 8px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--red);
+      text-align: right;
+    }
+
+    .store-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      padding-top: 14px;
+      text-align: center;
+    }
+
+    .store-stat {
+      padding: 2px 10px;
+      border-right: 1px solid var(--border);
+    }
+
+    .store-stat:last-child {
+      border-right: none;
+    }
+
+    .store-stat strong {
+      display: block;
+      font-size: 0.86rem;
+      color: #fff;
+      line-height: 1.3;
+    }
+
+    .store-stat span {
+      font-size: 0.74rem;
+      color: var(--muted);
+      line-height: 1.25;
+    }
+
+    .hero-center {
+      text-align: center;
+      padding: 8px 12px 0;
     }
 
     .hero h1 {
@@ -99,13 +310,19 @@
     .status-pills {
       display: flex;
       justify-content: center;
-      gap: 10px;
+      align-items: stretch;
+      gap: 12px;
       flex-wrap: wrap;
       margin-top: 16px;
     }
 
     .pill {
-      padding: 8px 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 16px;
       border-radius: 10px;
       font-weight: 600;
       font-size: 0.88rem;
@@ -116,6 +333,96 @@
     .pill.g { border-color: var(--green); color: var(--green); }
     .pill.y { border-color: var(--yellow); color: var(--yellow); }
     .pill.r { border-color: var(--red); color: var(--red); }
+
+    .btn-view-img {
+      background: rgba(11, 18, 32, 0.75);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 5px 12px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: border-color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .btn-view-img:hover {
+      border-color: var(--green);
+      background: rgba(16, 185, 129, 0.14);
+    }
+
+    .alert-modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 15, 0.8);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 50;
+      backdrop-filter: blur(4px);
+    }
+
+    .alert-modal.open {
+      display: flex;
+    }
+
+    .alert-modal-content {
+      position: relative;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+      max-width: 420px;
+      width: 100%;
+      text-align: center;
+    }
+
+    .alert-modal-close {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      background: rgba(148, 163, 184, 0.12);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      width: 32px;
+      height: 32px;
+      font-size: 1.1rem;
+      line-height: 1;
+      cursor: pointer;
+    }
+
+    .alert-modal-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 14px;
+      padding-right: 28px;
+    }
+
+    .alert-modal-img {
+      width: 100%;
+      max-height: 70vh;
+      object-fit: contain;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      display: block;
+      margin: 0 auto;
+    }
+
+    .hero-preview {
+      margin: 24px auto 0;
+      max-width: 340px;
+    }
+
+    .hero-preview img {
+      width: 100%;
+      height: auto;
+      border-radius: 16px;
+      border: 1px solid var(--border);
+      display: block;
+    }
 
     .grid {
       display: grid;
@@ -172,51 +479,7 @@
       margin-top: 6px;
     }
 
-    .btn-contact {
-      display: inline-block;
-      margin-top: 14px;
-      background: var(--green);
-      color: #052e16;
-      font-weight: 700;
-      padding: 10px 18px;
-      border-radius: 10px;
-      text-decoration: none;
-    }
-
-    footer {
-      text-align: center;
-      color: var(--muted);
-      font-size: 0.85rem;
-      padding: 24px 16px;
-      border-top: 1px solid var(--border);
-    }
-      /* Adicione dentro da tag <style> existente */
-    .brand-logo {
-      width: 65px;
-      height: 65px;
-      border-radius: 50%;
-      object-fit: cover;
-      border: 1px solid rgba(16, 185, 129, 0.45);
-    }
-
-    .hero-preview {
-      margin: 24px auto 0;
-      max-width: 340px;
-    }
-
-    .hero-preview img {
-      width: 100%;
-      height: auto;
-      border-radius: 16px;
-      border: 1px solid var(--border);
-      display: block;
-    }
-
-        /* Adicione ou ajuste dentro da tag <style> existente */
-    section#suporte {
-      text-align: center;
-    }
-
+    .btn-contact,
     .btn-whatsapp {
       display: inline-block;
       margin-top: 14px;
@@ -228,16 +491,159 @@
       text-decoration: none;
     }
 
+    section#suporte {
+      text-align: center;
+    }
 
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.85rem;
+      padding: 24px 16px;
+      border-top: 1px solid var(--border);
+    }
+
+    /* Tablet */
+    @media (max-width: 900px) {
+      .container {
+        padding: 28px 18px 52px;
+      }
+
+      nav a {
+        margin-left: 12px;
+        font-size: 0.88rem;
+      }
+    }
+
+    /* Celular */
+    @media (max-width: 600px) {
+      .nav {
+        padding: 14px 16px;
+      }
+
+      nav {
+        width: 100%;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px 14px;
+      }
+
+      nav a {
+        margin-left: 0;
+        font-size: 0.84rem;
+      }
+
+      .app-summary-card {
+        padding: 16px 14px;
+      }
+
+      .store-header {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 12px;
+        padding-bottom: 14px;
+      }
+
+      .store-main {
+        flex-direction: row;
+        align-items: center;
+        text-align: left;
+        gap: 12px;
+        flex: 1 1 auto;
+      }
+
+      .store-icon {
+        width: 58px;
+        height: 58px;
+        border-radius: 12px;
+      }
+
+      .store-name {
+        font-size: 1.15rem;
+      }
+
+      .store-version {
+        font-size: 0.78rem;
+      }
+
+      .store-tags {
+        gap: 5px;
+        margin-top: 5px;
+      }
+
+      .store-tag {
+        font-size: 0.66rem;
+        padding: 2px 6px;
+      }
+
+      .download-actions {
+        flex-direction: row;
+        justify-content: center;
+        align-items: stretch;
+        gap: 10px;
+      }
+
+      .store-download-item {
+        width: calc(50% - 5px);
+        max-width: 150px;
+      }
+
+      .btn-download {
+        padding: 7px 10px;
+        font-size: 1rem;
+      }
+
+      .ios-status-red {
+        margin-top: 6px;
+        text-align: center;
+      }
+
+      .store-stats {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 0;
+        text-align: center;
+        padding-top: 12px;
+      }
+
+      .store-stat {
+        border-right: 1px solid var(--border);
+        border-bottom: none;
+        padding: 0 6px;
+      }
+
+      .store-stat:last-child {
+        border-right: none;
+        border-bottom: none;
+        padding-bottom: 0;
+      }
+
+      .store-stat strong {
+        font-size: 0.76rem;
+      }
+
+      .store-stat span {
+        font-size: 0.66rem;
+      }
+
+      section.doc {
+        padding: 20px 16px;
+      }
+
+      .btn-contact,
+      .btn-whatsapp {
+        width: 100%;
+        text-align: center;
+      }
+    }
   </style>
 </head>
 <body>
   <header>
     <div class="nav">
-       <div class="brand">
-      <img class="brand-logo" src="Perfil_Oficial.jpg" alt="Logo do aplicativo Zupi" />
-      Zupi <span class="badge">Android</span>
-    </div>
+      <div class="brand">
+        <img class="brand-logo" src="Perfil_Oficial.jpg" alt="Logo redondo do aplicativo Zupi" />
+        Zupi <span class="badge">Android</span>
+      </div>
       <nav>
         <a href="#recursos">Recursos</a>
         <a href="#privacidade">Política de Privacidade</a>
@@ -249,15 +655,107 @@
 
   <main class="container">
     <section class="hero">
-      <h1>Decisões rápidas e claras em cada corrida</h1>
-      <p>
-        O <strong>Zupi</strong> é uma ferramenta informativa para motoristas de aplicativo que calcula em tempo real
-        o ganho por quilômetro (R$/km), ganho por hora (R$/hora), lucro líquido descontando combustível e o resumo financeiro do dia.
-      </p>
-      <div class="status-pills">
-        <span class="pill g">Verde: Acima da meta</span>
-        <span class="pill y">Amarelo: Faixa intermediária</span>
-        <span class="pill r">Vermelho: Abaixo da meta</span>
+      <div class="app-summary-card">
+        <div class="store-header">
+          <div class="store-main">
+            <img class="store-icon" src="Perfil_Oficial.jpg" alt="Ícone do aplicativo Zupi" />
+            <div class="store-info">
+              <div class="store-title-row">
+                <div class="store-name">Zupi</div>
+                <div class="store-version">Versão 1.0 • Android</div>
+              </div>
+              <div class="store-tags">
+                <span class="store-tag">Motoristas de App</span>
+                <span class="store-tag neutral">Cálculo em Tempo Real</span>
+                <span class="store-tag neutral">Android</span>
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <div class="download-actions">
+              <div class="store-download-item">
+                <span class="store-logo-frame">
+                  <img class="play-store-img" src="Logo_Play_Store.png" alt="Logo da Play Store" />
+                </span>
+                <a class="btn-download" href="#" download>
+                  <span>Download</span>
+                </a>
+              </div>
+<!--♦️♦️Falta o link do download-->
+              <div class="store-download-item">
+                <span class="store-logo-frame">
+                  <img src="Logo_App_Store.jpg" alt="Logo da App Store" />
+                </span>
+                <a class="btn-download app-store-disabled" href="#" aria-disabled="true" tabindex="-1">
+                  <span>Download</span>
+                  <span class="btn-substatus">Indisponivel</span>
+                </a>
+              </div>
+            </div>          
+          </div>
+        </div>
+
+        <div class="store-stats">
+          <div class="store-stat">
+            <strong>R$/km e R$/hora</strong>
+            <span>Análise por corrida</span>
+          </div>
+          <div class="store-stat">
+            <strong>Lucro Líquido</strong>
+            <span>Desconto de combustível</span>
+          </div>
+          <div class="store-stat">
+            <strong>Resumo Diário</strong>
+            <span>Histórico e envio</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-center">
+        <h1>Decisões rápidas e claras em cada corrida</h1>
+        <p>
+          O <strong>Zupi</strong> é uma ferramenta informativa para motoristas de aplicativo que calcula em tempo real
+          o ganho por quilômetro (R$/km), ganho por hora (R$/hora), lucro líquido descontando combustível e o resumo financeiro do dia.
+        </p>
+      <p>O alerta de corrida com som e fala: decida na hora se a corrida é boa, mais ou menos ou ruim</p>
+
+        <div class="status-pills">
+          <div class="pill g">
+            <span>Verde: Acima da meta</span>
+            <button
+              type="button"
+              class="btn-view-img"
+              data-img="Alerta_Boa.jpg"
+              data-title="Verde: Acima da meta"
+            >
+              Ver imagem
+            </button>
+          </div>
+          <div class="pill y">
+            <span>Amarelo: Faixa intermediária</span>
+            <button
+              type="button"
+              class="btn-view-img"
+              data-img="Alerta_Mais_ou_Menos.jpg"
+              data-title="Amarelo: Faixa intermediária"
+            >
+              Ver imagem
+            </button>
+          </div>
+          <div class="pill r">
+            <span>Vermelho: Abaixo da meta</span>
+            <button
+              type="button"
+              class="btn-view-img"
+              data-img="Alerta_Ruim.jpg"
+              data-title="Vermelho: Abaixo da meta"
+            >
+              Ver imagem
+            </button>
+          </div>
+        </div>
+       
       </div>
     </section>
 
@@ -329,19 +827,11 @@
         Solicitar Exclusão por E-mail
       </a>
     </section>
-    
-        <!-- No final de .hero no <main> -->
-    <div class="hero-preview">
-      <img src="IMG_Zupi.png" alt="Tela do aplicativo Zupi mostrando cálculo de corrida e resumo" />
-    </div>
 
-  </main>
-  
-      <!-- Exemplo de bloco de suporte no final, antes do <footer> -->
     <section id="suporte" class="doc">
-      <h2 style="text-align: center;">Suporte e Dúvidas</h2>
+      <h2>Suporte e Dúvidas</h2>
       <p>
-        Para mais dúvidas, entre em contato com o suporte sobre o aplicativo Zupi, entre em contato pelo WhatsApp:
+        Para mais dúvidas, entre em contato com o suporte Zupi, pelo WhatsApp:
         <strong>(62) 99567-9219</strong>.
       </p>
       <a
@@ -353,7 +843,19 @@
         Enviar mensagem no WhatsApp
       </a>
     </section>
+    
+        <div class="hero-preview">
+          <img src="IMG_Zupi.png" alt="Tela do aplicativo Zupi mostrando cálculo de corrida e resumo" />
+        </div>
+  </main>
 
+  <div id="alertModal" class="alert-modal" role="dialog" aria-modal="true" aria-labelledby="alertModalTitle">
+    <div class="alert-modal-content">
+      <button type="button" id="alertModalClose" class="alert-modal-close" aria-label="Fechar imagem">×</button>
+      <div id="alertModalTitle" class="alert-modal-title"></div>
+      <img id="alertModalImg" class="alert-modal-img" src="" alt="" />
+    </div>
+  </div>
 
   <footer>
     © 2026 Zupi • Todos os direitos reservados • Página Oficial e Política de Privacidade
@@ -364,6 +866,49 @@
     if (elData) {
       elData.textContent = new Date().toLocaleDateString("pt-BR");
     }
+
+    const modal = document.getElementById("alertModal");
+    const modalImg = document.getElementById("alertModalImg");
+    const modalTitle = document.getElementById("alertModalTitle");
+    const modalClose = document.getElementById("alertModalClose");
+
+    function abrirModalAlerta(src, titulo) {
+      if (!modal || !modalImg || !modalTitle) return;
+      modalImg.src = src;
+      modalImg.alt = `Imagem do alerta: ${titulo}`;
+      modalTitle.textContent = titulo;
+      modal.classList.add("open");
+    }
+
+    function fecharModalAlerta() {
+      if (!modal || !modalImg) return;
+      modal.classList.remove("open");
+      modalImg.src = "";
+    }
+
+    document.querySelectorAll(".btn-view-img").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        abrirModalAlerta(btn.dataset.img, btn.dataset.title);
+      });
+    });
+
+    if (modalClose) {
+      modalClose.addEventListener("click", fecharModalAlerta);
+    }
+
+    if (modal) {
+      modal.addEventListener("click", (e) => {
+        if (e.target === modal) {
+          fecharModalAlerta();
+        }
+      });
+    }
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && modal && modal.classList.contains("open")) {
+        fecharModalAlerta();
+      }
+    });
   </script>
 </body>
 </html>
