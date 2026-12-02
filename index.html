@@ -80,7 +80,8 @@
       font-size: 0.92rem;
     }
 
-    nav a:hover { color: var(--text); }
+    nav a:hover,
+    nav a:focus-visible { color: var(--text); }
 
     .container {
       max-width: 960px;
@@ -230,10 +231,28 @@
       padding: 7px 12px;
       border-radius: 10px;
       text-decoration: none;
+      border: none;
       font-size: 1.02rem;
       line-height: 1.15;
       text-align: center;
       flex-shrink: 0;
+    }
+
+    .btn-download.play-store-pending {
+      background: #1e293b;
+      color: #cbd5e1;
+      border: 1px solid #334155;
+      cursor: not-allowed;
+      opacity: 0.9;
+    }
+
+    .btn-substatus-pending {
+      display: block;
+      font-size: 0.65rem;
+      font-weight: 600;
+      color: #fde68a;
+      margin-top: 2px;
+      line-height: 1.1;
     }
 
     .btn-download.app-store-disabled {
@@ -346,7 +365,8 @@
       transition: border-color 0.2s ease, background-color 0.2s ease;
     }
 
-    .btn-view-img:hover {
+    .btn-view-img:hover,
+    .btn-view-img:focus-visible {
       border-color: var(--green);
       background: rgba(16, 185, 129, 0.14);
     }
@@ -644,7 +664,7 @@
         <img class="brand-logo" src="Perfil_Oficial.jpg" alt="Logo redondo do aplicativo Zupi" />
         Zupi <span class="badge">Android</span>
       </div>
-      <nav>
+      <nav aria-label="Navegação principal">
         <a href="#recursos">Recursos</a>
         <a href="#privacidade">Política de Privacidade</a>
         <a href="#termos">Termos de Uso</a>
@@ -678,11 +698,13 @@
                 <span class="store-logo-frame">
                   <img class="play-store-img" src="Logo_Play_Store.png" alt="Logo da Play Store" />
                 </span>
-                <a class="btn-download" href="#" download>
+<!-- 🔴🔴 Apague o <button> abaixo e Substituir por <a class="btn-download" href="LINK_DA_PLAY_STORE" target="_blank" rel="noopener noreferrer"><span>Download</span></a> após publicar na Google Play -->
+                <button type="button" class="btn-download play-store-pending" disabled aria-disabled="true">
                   <span>Download</span>
-                </a>
+                  <span class="btn-substatus-pending">Em breve</span>
+                </button>
               </div>
-<!--♦️♦️Falta o link do download-->
+
               <div class="store-download-item">
                 <span class="store-logo-frame">
                   <img src="Logo_App_Store.png" alt="Logo da App Store" />
@@ -692,7 +714,7 @@
                   <span class="btn-substatus">Indisponivel</span>
                 </a>
               </div>
-            </div>          
+            </div>
           </div>
         </div>
 
@@ -718,7 +740,7 @@
           O <strong>Zupi</strong> é uma ferramenta informativa para motoristas de aplicativo que calcula em tempo real
           o ganho por quilômetro (R$/km), ganho por hora (R$/hora), lucro líquido descontando combustível e o resumo financeiro do dia.
         </p>
-      <p>O alerta de corrida com som e fala: decida na hora se a corrida é boa, mais ou menos ou ruim</p>
+        <p>O alerta de corrida com som e fala: decida na hora se a corrida é boa, mais ou menos ou ruim</p>
 
         <div class="status-pills">
           <div class="pill g">
@@ -729,7 +751,7 @@
               data-img="Alerta_Boa.jpg"
               data-title="Verde: Acima da meta"
             >
-              Ver imagem
+              Ver Alerta Verde
             </button>
           </div>
           <div class="pill y">
@@ -740,7 +762,7 @@
               data-img="Alerta_Mais_ou_Menos.jpg"
               data-title="Amarelo: Faixa intermediária"
             >
-              Ver imagem
+              Ver Alerta Amarelo
             </button>
           </div>
           <div class="pill r">
@@ -751,11 +773,10 @@
               data-img="Alerta_Ruim.jpg"
               data-title="Vermelho: Abaixo da meta"
             >
-              Ver imagem
+              Ver Alerta Vermelho
             </button>
           </div>
         </div>
-       
       </div>
     </section>
 
@@ -776,7 +797,7 @@
 
     <section id="privacidade" class="doc">
       <h2>Política de Privacidade — Zupi</h2>
-      <p><strong>Última atualização:</strong> <span id="data-atualizacao">01/12/2026</span></p>
+      <p><strong>Última atualização:</strong> <span id="data-atualizacao">02/12/2026</span></p>
 
       <h3>1. Dados Coletados e Finalidade</h3>
       <p>Para habilitar o acesso, suporte e controle de licença do aplicativo Zupi, coletamos apenas os dados fornecidos no cadastro inicial:</p>
@@ -796,15 +817,17 @@
         <li>Os dados lidos das ofertas na tela são processados localmente no aparelho para exibir o card informativo e o histórico diário do próprio motorista.</li>
       </ul>
 
-      <h3>3. Compartilhamento e Segurança</h3>
+      <h3>3. Compartilhamento, Cookies e Segurança</h3>
       <p>
-        Não vendemos nem comercializamos dados pessoais dos usuários. As informações cadastrais são transmitidas via conexão segura (HTTPS)
+        Este site institucional não utiliza cookies de rastreamento publicitário nem scripts de terceiros para monitorar navegação.
+        Não vendemos nem comercializamos dados pessoais dos usuários, e as informações cadastrais do app são transmitidas via conexão segura (HTTPS)
         apenas para a infraestrutura de validação de acesso do Zupi.
       </p>
 
-      <h3>4. Direitos do Usuário e Contato</h3>
+      <h3>4. Direitos do Usuário e Contato (LGPD)</h3>
       <p>
-        O usuário pode solicitar a consulta, correção ou exclusão definitiva de seus dados cadastrais a qualquer momento pelos canais abaixo.
+        Nos termos da Lei Geral de Proteção de Dados (LGPD), o usuário pode solicitar a confirmação de tratamento, consulta, correção ou exclusão
+        definitiva de seus dados cadastrais a qualquer momento pelos canais de contato oficiais abaixo.
       </p>
     </section>
 
@@ -814,6 +837,7 @@
         <li><strong>Caráter Informativo:</strong> Os valores de R$/km, R$/hora e lucro líquido são estimativas calculadas com base nos parâmetros informados pelo próprio usuário e não constituem garantia de ganhos.</li>
         <li><strong>Autonomia do Motorista:</strong> A decisão de aceitar ou recusar qualquer viagem é exclusiva do condutor, que deve respeitar as leis de trânsito e os termos das plataformas de transporte.</li>
         <li><strong>Permissões:</strong> O funcionamento completo depende da autorização explícita do usuário para Acessibilidade, Sobreposição de tela (card flutuante) e Notificações.</li>
+        <li><strong>Transparência de Acesso e Cobrança:</strong> Eventuais condições de acesso, planos ou reembolsos — quando aplicáveis na loja ou no aplicativo — seguem as regras da Google Play Store e os canais de atendimento informados nesta página.</li>
       </ul>
     </section>
 
@@ -843,10 +867,10 @@
         Enviar mensagem no WhatsApp
       </a>
     </section>
-    
-        <div class="hero-preview">
-          <img src="IMG_Zupi.png" alt="Tela do aplicativo Zupi mostrando cálculo de corrida e resumo" />
-        </div>
+
+    <div class="hero-preview">
+      <img src="IMG_Zupi.png" alt="Tela do aplicativo Zupi mostrando cálculo de corrida e resumo" />
+    </div>
   </main>
 
   <div id="alertModal" class="alert-modal" role="dialog" aria-modal="true" aria-labelledby="alertModalTitle">
@@ -862,33 +886,37 @@
   </footer>
 
   <script>
-    const elData = document.getElementById("data-atualizacao");
-    if (elData) {
-      elData.textContent = new Date().toLocaleDateString("pt-BR");
-    }
-
     const modal = document.getElementById("alertModal");
     const modalImg = document.getElementById("alertModalImg");
     const modalTitle = document.getElementById("alertModalTitle");
     const modalClose = document.getElementById("alertModalClose");
+    let ultimoBotaoAcionado = null;
 
-    function abrirModalAlerta(src, titulo) {
+    function abrirModalAlerta(src, titulo, botaoOrigem) {
       if (!modal || !modalImg || !modalTitle) return;
+      ultimoBotaoAcionado = botaoOrigem || null;
       modalImg.src = src;
       modalImg.alt = `Imagem do alerta: ${titulo}`;
       modalTitle.textContent = titulo;
       modal.classList.add("open");
+      if (modalClose) {
+        modalClose.focus();
+      }
     }
 
     function fecharModalAlerta() {
       if (!modal || !modalImg) return;
       modal.classList.remove("open");
       modalImg.src = "";
+      if (ultimoBotaoAcionado && typeof ultimoBotaoAcionado.focus === "function") {
+        ultimoBotaoAcionado.focus();
+      }
+      ultimoBotaoAcionado = null;
     }
 
     document.querySelectorAll(".btn-view-img").forEach((btn) => {
       btn.addEventListener("click", () => {
-        abrirModalAlerta(btn.dataset.img, btn.dataset.title);
+        abrirModalAlerta(btn.dataset.img, btn.dataset.title, btn);
       });
     });
 
